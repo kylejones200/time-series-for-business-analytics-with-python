@@ -42,7 +42,7 @@ def main():
     # 2023-01-03 160
     # 2023-01-04 180
     # Resample to monthly frequency, taking the mean of sales
-    monthly_sales = df.resample("M").mean()
+    monthly_sales = df.resample("ME").mean()
     logger.info(monthly_sales)
     # Upsampling Example: Monthly to Daily
     # Upsample to daily frequency with linear interpolation
@@ -50,7 +50,7 @@ def main():
     logger.info(daily_sales.head())
 
     # Simulated beehive data
-    date_range = pd.date_range(start="2024-01-01", periods=48, freq="H")
+    date_range = pd.date_range(start="2024-01-01", periods=48, freq="h")
     data = {
         "temperature": np.random.normal(35, 2, len(date_range)),
         "weight": 50 + np.cumsum(np.random.normal(0.2, 0.1, len(date_range))),
